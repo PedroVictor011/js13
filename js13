@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Usuários</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      max-width: 400px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #f9f9f9;
+    }
+    input {
+      display: block;
+      width: 100%;
+      margin-bottom: 5px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .erro {
+      color: red;
+      font-size: 0.9em;
+      margin-bottom: 10px;
+    }
+    .sucesso {
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sistema de Cadastro</h1>
+
+  <form id="cadastroForm">
+    <label>Nome:</label>
+    <input type="text" id="nome">
+    <div id="erroNome" class="erro"></div>
+
+    <label>Usuário:</label>
+    <input type="text" id="usuario">
+    <div id="erroUsuario" class="erro"></div>
+
+    <label>Senha:</label>
+    <input type="password" id="senha">
+    <div id="erroSenha" class="erro"></div>
+
+    <label>Email:</label>
+    <input type="email" id="email">
+    <div id="erroEmail" class="erro"></div>
+
+    <label>Idade:</label>
+    <input type="number" id="idade">
+    <div id="erroIdade" class="erro"></div>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <div id="mensagemFinal"></div>
+
+  <script>
+    const form = document.getElementById("cadastroForm");
+    const msgFinal = document.getElementById("mensagemFinal");
+
+   
+    function limparErros() {
+      document.querySelectorAll(".erro").forEach(e => e.textContent = "");
+      msgFinal.textContent = "";
+    }
+
+    
+    function validarDados(nome, usuario, senha, email, idade) {
+      if (!nome) throw { campo: "erroNome", mensagem: "O nome é obrigatório!" };
+      if (!usuario) throw { campo: "erroUsuario", mensagem: "O usuário é obrigatório!" };
+      if (!senha || senha.length < 6) throw { campo: "erroSenha", mensagem: "A senha deve ter pelo menos 6 caracteres!" };
+      if (!email.includes("@")) throw { campo: "erroEmail", mensagem: "Email inválido!" };
+      if (!idade || idade < 18) throw { campo: "erroIdade", mensagem: "Você deve ter 18 anos ou mais!" };
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      limparErros();
+
+    
+      const nome = document.getElementById("nome").value.trim();
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha = document.getElementById("senha").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const idade = parseInt(document.getElementById("idade").value.trim());
+
+      try {
+        validarDados(nome, usuario, senha, email, idade);
+
+        
+        msgFinal.textContent = "Cadastro realizado com sucesso!";
+        msgFinal.className = "sucesso";
+
+        form.reset(); 
+
+      } catch (erro) {
+        
+        document.getElementById(erro.campo).textContent = erro.mensagem;
+      }
+    });
+  </script>
+</body>
+</html>
